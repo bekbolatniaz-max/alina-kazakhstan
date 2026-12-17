@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карта и тест — Открой Казахстан!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">KZ</span>
+        <span>Открой Казахстан!</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="explorer.html" class="nav-link active">Карта и тест</a>
+        <a href="routes.html" class="nav-link">Маршруты</a>
+        <a href="analytics.html" class="nav-link">Аналитика</a>
+        <a href="gallery.html" class="nav-link">Галерея ИИ и О проекте</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="musicToggle" class="music-btn" type="button" aria-pressed="false">
+          <span class="music-dot"></span>
+          <span id="musicLabel">Музыка: Выкл</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="explorer" class="page-intro" style="padding-bottom: 72px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Интерактивный подбор</span>
+            <h2>Карта Казахстана, мини-тест и диапазон бюджета</h2>
+            <p class="section-sub">
+              Кликните по любому региону на карте, отметьте любимый формат отдыха и задайте комфортный бюджет — система сразу подберёт лучшие поездки.
+            </p>
+          </div>
+          <a href="index.html#sayakhat" class="btn btn-outline btn-sm">Перейти к ИИ «Саяхат» →</a>
+        </div>
+
+        <div class="explorer-grid">
+          <div class="panel-card">
+            <h3 style="margin-bottom: 12px;">Кликабельная карта Казахстана</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+              Нажмите на регион, чтобы увидеть главные достопримечательности, лучший сезон и средний бюджет.
+            </p>
+            <div class="map-svg-wrap">
+              <svg class="kz-map" viewBox="0 0 820 420" role="img" aria-label="Интерактивная карта регионов Казахстана">
+                <path class="kz-region" data-region="west" d="M36,162 L135,120 L235,135 L252,215 L220,295 L165,332 L110,342 L68,290 L32,228 Z" />
+                <text class="map-label" x="145" y="220">Запад</text>
+                <text class="map-sub" x="145" y="236">Мангистау / Каспий</text>
+
+                <path class="kz-region" data-region="north" d="M235,135 L335,58 L475,54 L568,100 L535,165 L370,168 L252,180 Z" />
+                <text class="map-label" x="415" y="116">Север</text>
+                <text class="map-sub" x="415" y="132">Бурабай / Кокшетау</text>
+
+                <path class="kz-region" data-region="center" d="M252,180 L370,168 L535,165 L575,248 L508,285 L322,282 L252,215 Z" />
+                <text class="map-label" x="420" y="228">Центр</text>
+                <text class="map-sub" x="420" y="244">Астана / Каркаралы</text>
+
+                <path class="kz-region" data-region="east" d="M568,100 L692,102 L788,162 L762,250 L640,262 L575,248 L535,165 Z" />
+                <text class="map-label" x="666" y="182">Восток</text>
+                <text class="map-sub" x="666" y="198">Алтай / Катон-Карагай</text>
+
+                <path class="kz-region" data-region="south" d="M220,295 L252,215 L322,282 L508,285 L515,365 L395,388 L272,350 Z" />
+                <text class="map-label" x="380" y="334">Юг</text>
+                <text class="map-sub" x="380" y="350">Туркестан / Шымкент</text>
+
+                <path class="kz-region active" data-region="almaty" d="M508,285 L575,248 L640,262 L762,250 L740,334 L638,376 L515,365 Z" />
+                <text class="map-label" x="628" y="314">Алматы</text>
+                <text class="map-sub" x="628" y="330">Жетысу / Чарын / Кольсай</text>
+              </svg>
+            </div>
+            <div id="regionInfo" class="region-info-box"></div>
+          </div>
+
+          <div class="panel-card">
+            <span class="section-kicker">Мини-тест</span>
+            <h3 style="margin-bottom: 6px;">Какой отдых вам подходит?</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Выберите один или несколько форматов отдыха:</p>
+
+            <div id="quizOptions" class="quiz-options">
+              <button type="button" class="quiz-chip selected" data-interest="Активный туризм">🥾 Активный туризм</button>
+              <button type="button" class="quiz-chip" data-interest="Горы и треккинг">🏔 Горы и треккинг</button>
+              <button type="button" class="quiz-chip" data-interest="Лыжи и зима">⛷ Лыжи и зима</button>
+              <button type="button" class="quiz-chip" data-interest="Отдых на пляже">🏖 Отдых на пляже</button>
+              <button type="button" class="quiz-chip" data-interest="Культура и история">🏛 Культура и история</button>
+              <button type="button" class="quiz-chip" data-interest="Эко-отдых">🌲 Эко-отдых и природа</button>
+            </div>
+
+            <div class="budget-slider-box">
+              <div class="budget-header">
+                <label for="budgetRange" style="font-weight:700; font-size:0.9rem; color:var(--olive-deep);">Диапазон бюджета поездки</label>
+                <span id="budgetDisplay" class="budget-val">до 180 000 ₸</span>
+              </div>
+              <input id="budgetRange" type="range" min="70000" max="260000" step="10000" value="180000" />
+              <div class="range-scale">
+                <span>70 000 ₸</span>
+                <span>160 000 ₸</span>
+                <span>260 000 ₸</span>
+              </div>
+            </div>
+
+            <div class="quiz-result-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-family:var(--font-head); color:var(--olive-deep); font-size:0.95rem;">Подобранные варианты для вас:</strong>
+                <button id="applyQuizToRoutes" type="button" class="btn btn-outline btn-sm">Открыть в каталоге</button>
+              </div>
+              <div id="quizResults"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-meta">
+        <strong>Открой Казахстан! — Толеугалиева Алина Дархановна</strong>
+        <span>Дисциплина: ИКТ («Информационно-коммуникационные технологии»)</span>
+        <span>НАО «Университет Нархоз», Школа цифровых технологий</span>
+      </div>
+      <div class="footer-meta">
+        <span>Образовательная программа: 6В11106 – Туризм и гостеприимство, 1 курс</span>
+        <span>Руководитель: Мухамеджанова Гульнар Сайлаубаевна</span>
+        <span>© 2026–2027 • Сделано с использованием ИИ</span>
+      </div>
+      <div>
+        <button id="backToTop" class="back-to-top" type="button">↑ Наверх</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

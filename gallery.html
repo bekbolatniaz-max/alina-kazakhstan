@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Галерея ИИ и О проекте — Открой Казахстан!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">KZ</span>
+        <span>Открой Казахстан!</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="explorer.html" class="nav-link">Карта и тест</a>
+        <a href="routes.html" class="nav-link">Маршруты</a>
+        <a href="analytics.html" class="nav-link">Аналитика</a>
+        <a href="gallery.html" class="nav-link active">Галерея ИИ и О проекте</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="musicToggle" class="music-btn" type="button" aria-pressed="false">
+          <span class="music-dot"></span>
+          <span id="musicLabel">Музыка: Выкл</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="gallery" class="page-intro" style="padding-bottom: 72px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Визуальная коллекция</span>
+            <h2>Галерея ИИ-изображений и информация о проекте</h2>
+            <p class="section-sub">Все иллюстрации природы Казахстана созданы с помощью генеративного ИИ специально для экзаменационного проекта по дисциплине ИКТ.</p>
+          </div>
+          <a href="index.html" class="btn btn-outline btn-sm">← На главную</a>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid"></div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>🎯 Цель проекта</h3>
+            <p>
+              Разработать мультимедийный веб-сервис «Открой Казахстан!» на основе анализа открытых данных и инструментов искусственного интеллекта, который помогает пользователям за считанные минуты подобрать оптимальный туристический маршрут по Казахстану с учётом бюджета, сезона и интересов.
+            </p>
+          </div>
+          <div class="about-card">
+            <h3>👤 Автор и руководитель</h3>
+            <p>
+              <strong>Автор:</strong> Толеугалиева Алина Дархановна<br />
+              <strong>Программа:</strong> 6В11106 – Туризм и гостеприимство, 1 курс<br />
+              <strong>ВУЗ:</strong> НАО «Университет Нархоз», Школа цифровых технологий<br />
+              <strong>Руководитель:</strong> Мухамеджанова Гульнар Сайлаубаевна
+            </p>
+          </div>
+          <div class="about-card">
+            <h3>📚 Источники и инструменты</h3>
+            <ul>
+              <li>АО «НК «Kazakh Tourism» — открытые данные по регионам и турпотокам РК</li>
+              <li>Бюро национальной статистики АСПиР РК — статистика внутреннего туризма</li>
+              <li>Визуализация: Chart.js; ИИ-контент: генеративные модели изображений, видео и текста</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-meta">
+        <strong>Открой Казахстан! — Толеугалиева Алина Дархановна</strong>
+        <span>Дисциплина: ИКТ («Информационно-коммуникационные технологии»)</span>
+        <span>НАО «Университет Нархоз», Школа цифровых технологий</span>
+      </div>
+      <div class="footer-meta">
+        <span>Образовательная программа: 6В11106 – Туризм и гостеприимство, 1 курс</span>
+        <span>Руководитель: Мухамеджанова Гульнар Сайлаубаевна</span>
+        <span>© 2026–2027 • Сделано с использованием ИИ</span>
+      </div>
+      <div>
+        <button id="backToTop" class="back-to-top" type="button">↑ Наверх</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

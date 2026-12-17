@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Маршруты — Открой Казахстан!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">KZ</span>
+        <span>Открой Казахстан!</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="explorer.html" class="nav-link">Карта и тест</a>
+        <a href="routes.html" class="nav-link active">Маршруты</a>
+        <a href="analytics.html" class="nav-link">Аналитика</a>
+        <a href="gallery.html" class="nav-link">Галерея ИИ и О проекте</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="musicToggle" class="music-btn" type="button" aria-pressed="false">
+          <span class="music-dot"></span>
+          <span id="musicLabel">Музыка: Выкл</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="routes" class="page-intro" style="padding-bottom: 72px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Каталог поездок</span>
+            <h2>Маршруты по Казахстану</h2>
+            <p class="section-sub">Фильтруйте направления по региону, сезону, бюджету и конкретной длительности в днях.</p>
+          </div>
+          <a href="index.html#sayakhat" class="btn btn-primary btn-sm">Спросить ИИ «Саяхат»</a>
+        </div>
+
+        <div class="filters-bar">
+          <div class="filter-group">
+            <label for="filterRegion">Регион</label>
+            <select id="filterRegion">
+              <option value="all">Все регионы</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterSeason">Сезон</label>
+            <select id="filterSeason">
+              <option value="all">Любой сезон</option>
+              <option value="Весна">Весна</option>
+              <option value="Лето">Лето</option>
+              <option value="Осень">Осень</option>
+              <option value="Зима">Зима</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterBudget">Максимальный бюджет</label>
+            <select id="filterBudget">
+              <option value="999999">Любой бюджет</option>
+              <option value="100000">До 100 000 ₸</option>
+              <option value="150000">До 150 000 ₸</option>
+              <option value="200000">До 200 000 ₸</option>
+              <option value="250000">До 250 000 ₸</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterDays">Количество дней</label>
+            <select id="filterDays">
+              <option value="all">Любое</option>
+              <option value="2">2 дня (уикенд)</option>
+              <option value="3">3 дня</option>
+              <option value="4">4 дня</option>
+              <option value="5+">5–6 дней</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button id="resetFilters" type="button" class="btn btn-outline btn-sm" style="height:41px;">Сбросить</button>
+          </div>
+        </div>
+
+        <div id="routesCount" class="routes-count"></div>
+        <div id="routesGrid" class="cards-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-meta">
+        <strong>Открой Казахстан! — Толеугалиева Алина Дархановна</strong>
+        <span>Дисциплина: ИКТ («Информационно-коммуникационные технологии»)</span>
+        <span>НАО «Университет Нархоз», Школа цифровых технологий</span>
+      </div>
+      <div class="footer-meta">
+        <span>Образовательная программа: 6В11106 – Туризм и гостеприимство, 1 курс</span>
+        <span>Руководитель: Мухамеджанова Гульнар Сайлаубаевна</span>
+        <span>© 2026–2027 • Сделано с использованием ИИ</span>
+      </div>
+      <div>
+        <button id="backToTop" class="back-to-top" type="button">↑ Наверх</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

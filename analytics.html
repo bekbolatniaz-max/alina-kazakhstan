@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Аналитика — Открой Казахстан!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">KZ</span>
+        <span>Открой Казахстан!</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="explorer.html" class="nav-link">Карта и тест</a>
+        <a href="routes.html" class="nav-link">Маршруты</a>
+        <a href="analytics.html" class="nav-link active">Аналитика</a>
+        <a href="gallery.html" class="nav-link">Галерея ИИ и О проекте</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="musicToggle" class="music-btn" type="button" aria-pressed="false">
+          <span class="music-dot"></span>
+          <span id="musicLabel">Музыка: Выкл</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="analytics" class="page-intro" style="padding-bottom: 72px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Открытые данные и статистика</span>
+            <h2>Аналитика внутреннего туризма Казахстана</h2>
+            <p class="section-sub">
+              Динамическая таблица маршрутов с поиском и сортировкой, 2 интерактивных графика и аналитические выводы по развитию внутреннего туризма РК.
+            </p>
+          </div>
+          <a href="routes.html" class="btn btn-outline btn-sm">К карточкам маршрутов →</a>
+        </div>
+
+        <div class="analytics-toolbar">
+          <input id="tableSearch" class="search-input" type="search" placeholder="Поиск по маршруту, региону или сезону..." />
+          <span id="sortHint" style="font-size:0.85rem; color:var(--text-muted);">Нажмите на заголовок столбца для сортировки</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="analyticsTable">
+            <thead>
+              <tr>
+                <th data-sort="title">Маршрут ↕</th>
+                <th data-sort="regionName">Регион ↕</th>
+                <th data-sort="season">Сезон ↕</th>
+                <th data-sort="days">Дни ↕</th>
+                <th data-sort="budget">Бюджет (₸) ↕</th>
+                <th data-sort="rating">Рейтинг ↕</th>
+                <th data-sort="touristsK">Турпоток (тыс./год) ↕</th>
+              </tr>
+            </thead>
+            <tbody id="analyticsTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>График 1. Средний бюджет поездки по регионам (₸)</h3>
+            <div class="chart-canvas-wrap">
+              <canvas id="budgetChart"></canvas>
+            </div>
+            <div class="chart-conclusion">
+              <strong>Вывод:</strong> Самым доступным регионом для коротких поездок остаётся <strong>Северный Казахстан (Бурабай)</strong> со средним бюджетом ~90–95 тыс. ₸, а наиболее затратным — <strong>Западный Казахстан (Мангистау)</strong> (~210–245 тыс. ₸) из-за авиаперелёта и джип-логистики по пустынным локациям.
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3>График 2. Сезонный индекс популярности по месяцам</h3>
+            <div class="chart-canvas-wrap">
+              <canvas id="seasonChart"></canvas>
+            </div>
+            <div class="chart-conclusion">
+              <strong>Вывод:</strong> У пляжных и эко-направлений выражен летний пик в <strong>июне–августе (90–100%)</strong>, тогда как горные и горнолыжные маршруты (Алматы, Алтай) формируют <strong>два пика спроса</strong> — зимой (декабрь–февраль) и летом, обеспечивая круглогодичную загрузку.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-meta">
+        <strong>Открой Казахстан! — Толеугалиева Алина Дархановна</strong>
+        <span>Дисциплина: ИКТ («Информационно-коммуникационные технологии»)</span>
+        <span>НАО «Университет Нархоз», Школа цифровых технологий</span>
+      </div>
+      <div class="footer-meta">
+        <span>Образовательная программа: 6В11106 – Туризм и гостеприимство, 1 курс</span>
+        <span>Руководитель: Мухамеджанова Гульнар Сайлаубаевна</span>
+        <span>© 2026–2027 • Сделано с использованием ИИ</span>
+      </div>
+      <div>
+        <button id="backToTop" class="back-to-top" type="button">↑ Наверх</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

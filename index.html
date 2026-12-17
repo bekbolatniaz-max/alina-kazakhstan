@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Открой Казахстан! — Главная</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">KZ</span>
+        <span>Открой Казахстан!</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav-link active">Главная</a>
+        <a href="explorer.html" class="nav-link">Карта и тест</a>
+        <a href="routes.html" class="nav-link">Маршруты</a>
+        <a href="analytics.html" class="nav-link">Аналитика</a>
+        <a href="gallery.html" class="nav-link">Галерея ИИ и О проекте</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="musicToggle" class="music-btn" type="button" aria-pressed="false" title="Включить или выключить фоновую музыку">
+          <span class="music-dot"></span>
+          <span id="musicLabel">Музыка: Выкл</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-banner">
+          <div class="hero-content">
+            <div class="hero-badge">🌿 ИИ-гид по внутреннему туризму Казахстана</div>
+            <h1>Куда поехать по Казахстану?</h1>
+            <p>
+              «Открой Казахстан!» за считанные минуты подберёт идеальную поездку под ваш бюджет,
+              сезон и интересы — от каньонов Алматы до белых скал Мангистау и сосновых озёр Бурабая.
+            </p>
+            <div class="hero-actions">
+              <a href="explorer.html" class="btn btn-primary">Подобрать маршрут</a>
+              <a href="#sayakhat" class="btn btn-ghost">Спросить ИИ «Саяхат»</a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong>6 регионов</strong>
+                <span>кликабельная карта</span>
+              </div>
+              <div class="hero-stat">
+                <strong>12 маршрутов</strong>
+                <span>с планом по дням</span>
+              </div>
+              <div class="hero-stat">
+                <strong>ИИ «Саяхат»</strong>
+                <span>личный план поездки</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ИИ-видео на 30–40 секунд -->
+        <div class="video-block">
+          <div class="video-frame">
+            <span class="video-tag">ИИ-видео • 36 сек • Сделано с помощью ИИ</span>
+            <video id="promoVideo" controls playsinline preload="metadata" poster="assets/images/charyn.jpg">
+              <source src="assets/promo-kazakhstan.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+          </div>
+          <div class="video-info">
+            <span class="section-kicker">Видео-знакомство</span>
+            <h3>Казахстан за 36 секунд</h3>
+            <p>
+              Короткий ИИ-ролик, объединяющий главные природные жемчужины страны: Чарынский каньон,
+              Большое Алматинское озеро, Бурабай, Бозжыру, Кольсайские озёра и зимний Шымбулак.
+            </p>
+            <ul class="video-highlights">
+              <li>✓ Сгенерировано на основе ИИ-визуализаций природы РК</li>
+              <li>✓ 6 знаковых локаций от гор до каспийских степей</li>
+              <li>✓ Удобный переход к карте, аналитике и фильтрам в 1 клик</li>
+            </ul>
+            <a href="routes.html" class="btn btn-outline btn-sm">Смотреть все маршруты →</a>
+          </div>
+        </div>
+
+        <!-- 3 популярных направления -->
+        <div class="popular-wrap">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Выбор путешественников</span>
+              <h2>3 популярных направления</h2>
+              <p class="section-sub">Самые востребованные маршруты этого года с высоким рейтингом и готовым планом по дням.</p>
+            </div>
+            <a href="routes.html" class="btn btn-outline btn-sm">Все маршруты</a>
+          </div>
+          <div id="popularGrid" class="cards-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИИ-ПОМОЩНИК «САЯХАТ» СНИЗУ -->
+    <section id="sayakhat" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ИИ-агент и чат-бот планирования</span>
+            <h2>ИИ-помощник «Саяхат»</h2>
+            <p class="section-sub">
+              Интеллектуальный ассистент, который на основе единой таблицы маршрутов (и через внешний Gemini/OpenAI API) составляет персональный план поездки по дням.
+            </p>
+          </div>
+        </div>
+
+        <div class="ai-shell">
+          <div class="ai-form-card">
+            <div class="ai-avatar-row">
+              <div class="ai-avatar">С</div>
+              <div>
+                <h3 style="font-size:1.15rem;">Саяхат — ваш ИИ-гид</h3>
+                <span id="aiModeBadge" class="ai-status">● Режим: База маршрутов + умный планировщик</span>
+              </div>
+            </div>
+
+            <form id="sayakhatForm">
+              <div class="ai-fields">
+                <div>
+                  <label for="aiRegion">Желаемый регион</label>
+                  <select id="aiRegion">
+                    <option value="any">Любой (подбери лучший)</option>
+                  </select>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div>
+                    <label for="aiSeason">Сезон</label>
+                    <select id="aiSeason">
+                      <option value="Лето">Лето</option>
+                      <option value="Весна">Весна</option>
+                      <option value="Осень">Осень</option>
+                      <option value="Зима">Зима</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="aiDays">Дней</label>
+                    <select id="aiDays">
+                      <option value="2">2 дня</option>
+                      <option value="3" selected>3 дня</option>
+                      <option value="4">4 дня</option>
+                      <option value="5">5+ дней</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="aiBudget">Бюджет (₸)</label>
+                  <input id="aiBudget" type="number" min="50000" max="500000" step="5000" value="140000" />
+                </div>
+                <div>
+                  <label for="aiPrompt">Пожелания (интересы, компания, темп)</label>
+                  <textarea id="aiPrompt" rows="2" placeholder="Например: активный туризм, горы, красивые фото и вкусная кухня..."></textarea>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Составить маршрут по дням</button>
+            </form>
+
+            <div class="quick-prompts">
+              <button type="button" class="quick-prompt" data-q='{"region":"almaty","season":"Лето","days":"3","budget":130000,"prompt":"Горы, каньон и озёра"}'>Алматы 3 дня</button>
+              <button type="button" class="quick-prompt" data-q='{"region":"almaty","season":"Зима","days":"2","budget":150000,"prompt":"Лыжи и сноуборд"}'>Лыжи Шымбулак</button>
+              <button type="button" class="quick-prompt" data-q='{"region":"west","season":"Весна","days":"4","budget":240000,"prompt":"Бозжыра и пустыня"}'>Мангистау 4 дня</button>
+              <button type="button" class="quick-prompt" data-q='{"region":"north","season":"Лето","days":"3","budget":95000,"prompt":"Спокойный отдых у озера"}'>Бурабай эконом</button>
+            </div>
+
+            <details class="api-box">
+              <summary>⚙ Подключить внешний API (Gemini / OpenAI)</summary>
+              <div class="ai-fields" style="margin-top:10px;">
+                <div>
+                  <label for="apiProvider">Провайдер API</label>
+                  <select id="apiProvider">
+                    <option value="local">Встроенный ИИ-алгоритм (без ключа)</option>
+                    <option value="gemini">Google Gemini API</option>
+                    <option value="openai">OpenAI-совместимый API</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="apiKeyInput">API-ключ (хранится только в браузере)</label>
+                  <input id="apiKeyInput" type="password" placeholder="Вставьте ключ для прямого API-запроса" />
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="ai-output-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h3 style="font-size:1.05rem;">Персональный план от Саяхат</h3>
+              <button id="clearAiChat" type="button" class="btn btn-outline btn-sm">Очистить</button>
+            </div>
+            <div id="aiMessages" class="ai-messages">
+              <div class="ai-bubble">
+                <strong>Саяхат:</strong> Привет! Я ИИ-помощник проекта «Открой Казахстан!». Выберите параметры слева или нажмите кнопку «План с Саяхат» на любой карточке маршрута — я соберу подробный план по дням с распределением бюджета прямо из нашей таблицы маршрутов.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-meta">
+        <strong>Открой Казахстан! — Толеугалиева Алина Дархановна</strong>
+        <span>Дисциплина: ИКТ («Информационно-коммуникационные технологии»)</span>
+        <span>НАО «Университет Нархоз», Школа цифровых технологий</span>
+      </div>
+      <div class="footer-meta">
+        <span>Образовательная программа: 6В11106 – Туризм и гостеприимство, 1 курс</span>
+        <span>Руководитель: Мухамеджанова Гульнар Сайлаубаевна</span>
+        <span>© 2026–2027 • Сделано с использованием ИИ</span>
+      </div>
+      <div>
+        <button id="backToTop" class="back-to-top" type="button">↑ Наверх</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
